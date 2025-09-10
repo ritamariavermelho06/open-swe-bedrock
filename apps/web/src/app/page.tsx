@@ -2,14 +2,14 @@
 
 import { Toaster } from "@/components/ui/sonner";
 import React from "react";
-import AuthStatus from "@/components/github/auth-status";
+import VCSProvider from "@/components/vcs/VCSProvider";
 
 export default function Page(): React.ReactNode {
   return (
     <React.Suspense fallback={<div>Loading (layout)...</div>}>
       <Toaster />
       <div className="w-full">
-        <AuthStatus />
+        <VCSProvider />
       </div>
     </React.Suspense>
   );

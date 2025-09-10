@@ -16,6 +16,8 @@ import { Separator } from "@/components/ui/separator";
 import { useGitHubAppProvider } from "@/providers/GitHubApp";
 import { Building2, LogOut, User } from "lucide-react";
 import { GitHubSVG } from "@/components/icons/github";
+import { BitbucketSVG } from "@/components/icons/bitbucket";
+import { useVCSProvider } from "@/hooks/useVCSProvider";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
@@ -33,6 +35,7 @@ export function UserPopover({ className }: UserPopoverProps) {
   } = useGitHubAppProvider();
 
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const provider = useVCSProvider();
 
   const GITHUB_APP_INSTALLED_KEY = "github_app_installed";
 
@@ -132,6 +135,7 @@ export function UserPopover({ className }: UserPopoverProps) {
                 </span>
               </div>
             </div>
+            {provider === "github" ? <GitHubSVG className="h-6 w-6" /> : <BitbucketSVG className="h-6 w-6" />}
           </div>
 
           {installations.length > 1 && (
